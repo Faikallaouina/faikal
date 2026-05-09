@@ -1,0 +1,916 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Auto-école El Amine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --accent-color: #ff9800;
+            --text-dark: #333333;
+            --bg-light: #f9f9f9;
+            --bg-footer: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            background-image: linear-gradient(rgba(249, 249, 249, 0.93), rgba(249, 249, 249, 0.93)), url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            background: #0d6efd;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: #ffffff;
+            font-size: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a:not(.btn-contact) {
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #ffffff;
+            transition: color 0.3s, background-color 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:not(.btn-contact):hover {
+            background-color: #0a58ca;
+            color: #ffffff;
+        }
+
+        .btn-contact {
+            background-color: #ffffff;
+            color: #0d6efd;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: background-color 0.3s, color 0.3s, transform 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-contact:hover {
+            background-color: #f8f9fa;
+            color: #0a58ca;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 250px;
+            background: linear-gradient(rgba(0, 86, 179, 0.85), rgba(0, 86, 179, 0.85)), url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80') center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 48px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            padding: 80px 0 0;
+        }
+
+        /* AVAILABILITY SECTION */
+        .availability-section {
+            margin-bottom: 60px;
+        }
+
+        .availability-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .availability-header h2 {
+            font-size: 32px;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .availability-header p {
+            color: #666;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .availability-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .hours-col h3,
+        .contact-details-col h3 {
+            font-size: 22px;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .hours-list li span:last-child {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .hours-list li.closed span:last-child {
+            color: var(--primary-color);
+        }
+
+        .contact-details-list {
+            list-style: none;
+        }
+
+        .contact-details-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-details-list li i {
+            background: var(--accent-color);
+            color: var(--text-dark);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-details-content h4 {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .contact-details-content p {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .contact-layout {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info-col {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form-col {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info-col h2 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .info-item i {
+            color: var(--primary-color);
+            font-size: 20px;
+            margin-top: 5px;
+        }
+
+        .info-content h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .info-content p {
+            font-size: 15px;
+            color: #777;
+        }
+
+        .map-container {
+            margin-top: 40px;
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* FORM */
+        .contact-form {
+            background-color: var(--accent-color);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: 2px solid var(--primary-color);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #d43f3f;
+        }
+
+        /* CHECKBOXES */
+        .checkbox-group {
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group>label {
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .checkbox-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 500;
+            text-transform: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background-color: #2b2d2f;
+            background-image: linear-gradient(rgba(43, 45, 47, 0.92), rgba(43, 45, 47, 0.92)), url('https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #cccccc;
+            padding: 70px 0 50px;
+            position: relative;
+            border-top: none;
+            overflow: hidden;
+        }
+
+        .footer-grid-new {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        @media (max-width: 992px) {
+            .footer-grid-new {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-grid-new {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-col-new h3 {
+            color: #ffffff;
+            font-size: 20px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .footer-col-new ul {
+            list-style: none;
+        }
+
+        .footer-col-new ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-col-new ul li a {
+            color: #cccccc;
+            transition: color 0.3s;
+            font-size: 15px;
+        }
+
+        .footer-col-new ul li a:hover {
+            color: #ffffff;
+        }
+
+        .footer-logo-custom {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-custom i {
+            color: var(--primary-color);
+            font-size: 38px;
+        }
+
+        .footer-logo-text {
+            line-height: 1.1;
+        }
+
+        .footer-logo-text .main-text {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .footer-logo-text .main-text span:first-child {
+            color: #ffffff;
+        }
+
+        .footer-logo-text .main-text span:last-child {
+            color: var(--primary-color);
+        }
+
+        .footer-logo-text .sub-text {
+            color: #ffffff;
+            font-size: 11px;
+            letter-spacing: 5px;
+            display: block;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .brand-col .flags {
+            margin: 25px 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .brand-col .flags img {
+            width: 30px;
+            height: 20px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .brand-desc {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #aaaaaa;
+            max-width: 90%;
+        }
+
+        .share-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .share-text {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        .social-icons-new {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons-new a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 16px;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .social-icons-new a.fb {
+            background-color: #3b5998;
+        }
+
+        .social-icons-new a.pi {
+            background-color: #cb2027;
+        }
+
+        .social-icons-new a.li {
+            background-color: #0077b5;
+        }
+
+        .social-icons-new a.wa {
+            background-color: #25d366;
+        }
+
+        .social-icons-new a:hover {
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+
+        .contact-list-new li {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .contact-list-new li i {
+            font-size: 20px;
+            color: #cccccc;
+            margin-top: 3px;
+        }
+
+        .contact-list-new li div a {
+            display: block;
+            color: #cccccc;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .contact-list-new li div a:hover {
+            color: #ffffff;
+        }
+
+        /* Language selector */
+        .lang-selector {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            z-index: 10;
+        }
+
+        .lang-selector button {
+            background-color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 12px;
+            color: #333;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Scroll top button */
+        .scroll-top-btn {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            width: 45px;
+            height: 45px;
+            background-color: #ffffff;
+            color: #000000;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, background-color 0.3s;
+            text-decoration: none;
+            z-index: 10;
+        }
+
+        .scroll-top-btn:hover {
+            transform: translateY(-5px);
+            background-color: #f0f0f0;
+            color: #000;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .availability-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-layout {
+                flex-direction: column;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .lang-selector {
+                top: 20px;
+                right: 20px;
+            }
+
+            .scroll-top-btn {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .site-footer {
+                padding: 80px 0 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <i class="fas fa-car"></i> Auto-Ecole EL AMINE
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="guide.html">Guide de la route</a>
+                <a href="tarifs.html">Tarifs</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="btn-contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container availability-section">
+            <div class="availability-header">
+                <h2>Disponibilité</h2>
+                <p>Retrouvez nos horaires d'ouverture et nos coordonnées pour nous contacter facilement.</p>
+            </div>
+
+            <div class="availability-grid">
+                <!-- Horaires -->
+                <div class="hours-col">
+                    <h3><i class="far fa-clock"></i> Nos Horaires</h3>
+                    <ul class="hours-list">
+                        <li><span>Lundi</span> <span>9h00 - 13h00 | 15h00 - 20h00</span></li>
+                        <li><span>Mardi</span> <span>9h00 - 13h00 | 15h00 - 20h00</span></li>
+                        <li><span>Mercredi</span> <span>9h00 - 13h00 | 15h00 - 20h00</span></li>
+                        <li><span>Jeudi</span> <span>9h00 - 13h00 | 15h00 - 20h00</span></li>
+                        <li><span>Vendredi</span> <span>9h00 - 13h00 | 15h00 - 20h00</span></li>
+                        <li><span>Samedi</span> <span>9h00 - 13h00</span></li>
+                        <li class="closed"><span>Dimanche</span> <span>Fermé</span></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info Detailed -->
+                <div class="contact-details-col">
+                    <h3><i class="fas fa-headset"></i> Nous Contacter</h3>
+                    <ul class="contact-details-list">
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <div class="contact-details-content">
+                                <h4>Téléphone / WhatsApp</h4>
+                                <p>+212 610-470867</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="far fa-envelope"></i>
+                            <div class="contact-details-content">
+                                <h4>Email</h4>
+                                <p>Auto-ecole.EL AMINE@gmail.com</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="contact-details-content">
+                                <h4>Adresse</h4>
+                                <p>ROUTE PRINCIPALE TANJA BALIA RUE 8 N 13 TANGER, Tanja Balia, Morocco, 9000</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-language"></i>
+                            <div class="contact-details-content">
+                                <h4>Langues de formation</h4>
+                                <p>Arabe, Français</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container contact-layout">
+            <!-- Contact Form -->
+            <div class="contact-form-col">
+                <form class="contact-form" action="#" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label>Catégorie de permis souhaitée</label>
+                        <div class="checkbox-list">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="permisA" name="permis" value="A">
+                                <label for="permisA">Permis A (Moto)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="permisB" name="permis" value="B">
+                                <label for="permisB">Permis B (Voiture)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="permisC" name="permis" value="C">
+                                <label for="permisC">Permis C (Poids Lourd)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="permisD" name="permis" value="D">
+                                <label for="permisD">Permis D (Transport en Commun)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="permisE" name="permis" value="E">
+                                <label for="permisE">Permis E (Remorque)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Envoyer</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-grid-new">
+            <!-- Col 1 -->
+            <div class="footer-col-new brand-col">
+                <div class="footer-logo-custom">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="footer-logo-text">
+                        <div class="main-text"><span>AUTO</span><span>ECOLES</span></div>
+                        <span class="sub-text">MAROC</span>
+                    </div>
+                </div>
+                <div class="flags">
+                    <img src="https://flagcdn.com/w40/us.png" alt="USA">
+                    <img src="https://flagcdn.com/w40/fr.png" alt="France">
+                    <img src="https://flagcdn.com/w40/es.png" alt="Spain">
+                    <img src="https://flagcdn.com/w40/ma.png" alt="Morocco">
+                </div>
+                <p class="brand-desc">Comparez et trouvez une auto-école dans votre ville avec nous</p>
+                <div class="share-section">
+                    <span class="share-text">partager :</span>
+                    <div class="social-icons-new">
+                        <a href="https://web.facebook.com/profile.php?id=100054336678694&sk=photos&locale=ar_AR"
+                            target="_blank" rel="noopener noreferrer" class="fb" title="Facebook"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="pi" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" class="li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Col 2 -->
+            <div class="footer-col-new links-col">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#">Contactez-nous</a></li>
+                    <li><a href="#">Qui sommes nous ?</a></li>
+                    <li><a href="#">Inscrivez-vous chez nous</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3 -->
+            <div class="footer-col-new cities-col">
+                <h3>Top Villes</h3>
+                <ul>
+                    <li><a href="#">Fés</a></li>
+                    <li><a href="#">Rabat</a></li>
+                    <li><a href="#">Marrakech</a></li>
+                    <li><a href="#">Tanger</a></li>
+                    <li><a href="#">Casablanca</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4 -->
+            <div class="footer-col-new contact-col-new">
+                <h3>Contact</h3>
+                <ul class="contact-list-new">
+                    <li>
+                        <i class="far fa-envelope"></i>
+                        <div>
+                            <a href="mailto:faikalpro@gmailcom">faikalpro@gmail.com</a>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-headphones-alt"></i>
+                        <div>
+                            <a href="tel:+212661072777">+212 610-470867</a>
+                            <a href="tel:+212661189821">+212 666-124088</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="lang-selector">
+            <button><img src="https://flagcdn.com/w20/fr.png" alt="fr" width="16"> Français <i
+                    class="fas fa-caret-down"></i></button>
+        </div>
+
+        <a href="#" class="scroll-top-btn"><i class="fas fa-chevron-up"></i></a>
+    </footer>
+
+</body>
+
+</html>
